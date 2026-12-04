@@ -69,7 +69,7 @@ export class ChristmasTreeScene {
     this.clock = new THREE.Clock();
 
     // Orbit camera spherical coordinates
-    this.targetCenter = new THREE.Vector3(0, 0.32, 0);
+    this.targetCenter = new THREE.Vector3(0, 0.45, 0);
     this.spherical = {
       theta: 0.25,
       phi: Math.PI * 0.46,
@@ -110,7 +110,7 @@ export class ChristmasTreeScene {
 
   _getDefaultRadius() {
     const aspect = window.innerWidth / Math.max(window.innerHeight, 1);
-    return aspect < 0.72 ? 12.6 : 10.2;
+    return aspect < 0.72 ? 15.6 : 11.2;
   }
 
   _initRenderer() {
@@ -393,10 +393,10 @@ export class ChristmasTreeScene {
         void main() {
           float d = length(gl_PointCoord - vec2(0.5));
           if (d > 0.5) discard;
-          float core = exp(-d * d * 24.0);
-          float halo = exp(-d * d * 7.0) * 0.55;
-          vec3 col = vColor + vec3(0.32) * core;
-          gl_FragColor = vec4(col, (core + halo) * vAlpha * 0.86);
+          float core = exp(-d * d * 28.0);
+          float halo = exp(-d * d * 8.0) * 0.42;
+          vec3 col = vColor + vec3(0.22) * core;
+          gl_FragColor = vec4(col, (core + halo) * vAlpha * 0.64);
         }
       `,
       transparent: true,
@@ -482,7 +482,8 @@ export class ChristmasTreeScene {
 
           vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
           gl_Position = projectionMatrix * mvPos;
-          gl_PointSize = aScale * (0.85 + 0.45 * stream + waveGlow * 0.8) * uPixelRatio * (50.0 / -mvPos.z);
+          float taper = 0.55 + 0.45 * (1.0 - aProgress);
+          gl_PointSize = aScale * taper * (0.8 + 0.35 * stream + waveGlow * 0.65) * uPixelRatio * (38.0 / -mvPos.z);
         }
       `,
       fragmentShader: `
@@ -491,9 +492,9 @@ export class ChristmasTreeScene {
         void main() {
           float d = length(gl_PointCoord - vec2(0.5));
           if (d > 0.5) discard;
-          float core = exp(-d * d * 28.0);
-          float halo = exp(-d * d * 6.5) * 0.65;
-          gl_FragColor = vec4(vColor + vec3(0.45) * core, (core + halo) * vAlpha * 0.92);
+          float core = exp(-d * d * 30.0);
+          float halo = exp(-d * d * 8.0) * 0.48;
+          gl_FragColor = vec4(vColor + vec3(0.3) * core, (core + halo) * vAlpha * 0.68);
         }
       `,
       transparent: true,
@@ -608,17 +609,21 @@ export class ChristmasTreeScene {
 
   _initTreeTopStar() {
     this.starGroup = new THREE.Group();
-    this.starGroup.position.set(0, 4.3, 0);
+    this.starGroup.position.set(0, 4.35, 0);
 
-    const starGeom = createFivePointStarGeometry(0.46, 0.19, 0.12);
+    const starGeom = createFivePointStarGeometry(0.42, 0.17, 0.08);
     this.starMat = new THREE.MeshStandardMaterial({
       color: THEMES[0].starColor,
       emissive: THEMES[0].starColor,
-      emissiveIntensity: 1.4,
-      metalness: 0.45,
-      roughness: 0.2,
+      emissiveIntensity: 1.15,
+      metalness: 0.4,
+      roughness: 0.25,
     });
-    this.starMesh = new THREE.Mesh(starGeom, this.starMat);
+    this.starMesh = new THREE.Group();
+    const starA = new THREE.Mesh(starGeom, this.starMat);
+    const starB = new THREE.Mesh(starGeom, this.starMat);
+    starB.rotation.y = Math.PI / 2;
+    this.starMesh.add(starA, starB);
     this.starGroup.add(this.starMesh);
 
     // Outer luminous starburst halo
@@ -626,25 +631,25 @@ export class ChristmasTreeScene {
       map: this.glowTex,
       color: new THREE.Color(...THEMES[0].starGlow),
       transparent: true,
-      opacity: 0.92,
+      opacity: 0.78,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
     this.starHalo = new THREE.Sprite(this.starHaloMat);
-    this.starHalo.scale.set(2.5, 2.5, 1);
+    this.starHalo.scale.set(2.1, 2.1, 1);
     this.starGroup.add(this.starHalo);
 
     // Inner intense core halo
     const innerHaloMat = new THREE.SpriteMaterial({
       map: this.glowTex,
-      color: 0xffffff,
+      color: 0xfff8dc,
       transparent: true,
-      opacity: 0.85,
+      opacity: 0.68,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
     this.starInnerHalo = new THREE.Sprite(innerHaloMat);
-    this.starInnerHalo.scale.set(1.15, 1.15, 1);
+    this.starInnerHalo.scale.set(0.95, 0.95, 1);
     this.starGroup.add(this.starInnerHalo);
 
     this.treeGroup.add(this.starGroup);
@@ -1232,8 +1237,8 @@ export class ChristmasTreeScene {
     }
 
     // Animate tree top star
-    this.starMesh.rotation.y = elapsed * 0.9;
-    const starPulse = 2.35 + Math.sin(elapsed * 2.8) * 0.3;
+    this.starMesh.rotation.y = elapsed * 0.75;
+    const starPulse = 1.95 + Math.sin(elapsed * 2.8) * 0.22;
     this.starHalo.scale.set(starPulse, starPulse, 1);
 
     // Subtle floating bob on 3D gift boxes
