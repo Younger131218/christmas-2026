@@ -4,89 +4,44 @@ export const THEMES = [
     name: '经典暖金红',
     badge: '暖金红',
     dotColor: '#ffb703',
-    pinePrimary: [0.06, 0.56, 0.37],
-    pineSecondary: [0.15, 0.82, 0.52],
-    pineDeep: [0.03, 0.28, 0.20],
-    ribbonA: [1.0, 0.85, 0.45],
-    ribbonB: [1.0, 0.65, 0.18],
-    ornaments: [
-      [1.0, 0.23, 0.35], // warm crimson
-      [1.0, 0.78, 0.22], // champagne gold
-      [0.42, 0.90, 0.96], // ice blue
-      [1.0, 0.93, 0.78], // warm pearl
-    ],
-    starColor: 0xffe484,
-    starGlow: [1.0, 0.84, 0.42],
-    groundInner: [1.0, 0.82, 0.45],
-    groundOuter: [0.22, 0.56, 0.78],
-    auroraA: [0.08, 0.55, 0.48],
-    auroraB: [0.85, 0.55, 0.20],
-    waveColor: [1.0, 0.90, 0.55],
-    fireworkPalette: [
-      [1.0, 0.84, 0.42],
-      [1.0, 0.26, 0.38],
-      [0.45, 0.88, 1.0],
-      [1.0, 0.68, 0.75],
-    ],
+    pine: ['#0f5e3e', '#1ea866', '#5ae09a'],
+    ribbon: ['#ffe07d', '#ff8fb1'], // 螺旋金粉丝带
+    ornaments: ['#ff4769', '#ffd166', '#72efdd', '#fff1cc'],
+    starCore: '#fff7d1',
+    starOuter: '#ffbf3b',
+    halo: ['#ffd166', '#4ea8de'],
+    aurora: ['rgba(22,138,108,0.22)', 'rgba(230,150,55,0.16)'],
+    wave: '#fff0a8',
+    fireworks: ['#ffd166', '#ff4d6d', '#72efdd', '#ff9ebb', '#fff3c4'],
   },
   {
     id: 'aurora',
     name: '极光冰雪蓝',
     badge: '冰雪蓝',
     dotColor: '#48cae4',
-    pinePrimary: [0.08, 0.50, 0.68],
-    pineSecondary: [0.28, 0.88, 0.98],
-    pineDeep: [0.04, 0.22, 0.42],
-    ribbonA: [0.90, 0.98, 1.0],
-    ribbonB: [0.48, 0.85, 1.0],
-    ornaments: [
-      [0.35, 0.85, 1.0], // glacier blue
-      [0.72, 0.95, 1.0], // frost white
-      [0.72, 0.58, 1.0], // aurora lavender
-      [1.0, 0.88, 0.62], // star gold
-    ],
-    starColor: 0xdaf6ff,
-    starGlow: [0.75, 0.94, 1.0],
-    groundInner: [0.55, 0.90, 1.0],
-    groundOuter: [0.35, 0.42, 0.88],
-    auroraA: [0.12, 0.78, 0.85],
-    auroraB: [0.48, 0.32, 0.92],
-    waveColor: [0.68, 0.95, 1.0],
-    fireworkPalette: [
-      [0.45, 0.92, 1.0],
-      [0.76, 0.62, 1.0],
-      [0.95, 0.98, 1.0],
-      [0.32, 1.0, 0.82],
-    ],
+    pine: ['#0d3b66', '#1e88b8', '#7ce8ff'],
+    ribbon: ['#e0faff', '#ff9ecd'], // 冰晶金粉微光丝带
+    ornaments: ['#48cae4', '#e0faff', '#b388ff', '#ffe28a'],
+    starCore: '#ffffff',
+    starOuter: '#7ce8ff',
+    halo: ['#72efdd', '#6c63ff'],
+    aurora: ['rgba(30,190,210,0.24)', 'rgba(118,82,235,0.2)'],
+    wave: '#b8f7ff',
+    fireworks: ['#72efdd', '#b388ff', '#ffffff', '#48cae4', '#ffe28a'],
   },
   {
     id: 'neon',
     name: '梦幻霓虹紫金',
     badge: '霓虹紫金',
     dotColor: '#e07be0',
-    pinePrimary: [0.38, 0.20, 0.68],
-    pineSecondary: [0.72, 0.36, 0.92],
-    pineDeep: [0.18, 0.08, 0.36],
-    ribbonA: [1.0, 0.82, 0.48],
-    ribbonB: [1.0, 0.48, 0.74],
-    ornaments: [
-      [1.0, 0.32, 0.62], // neon rose
-      [1.0, 0.82, 0.40], // gold
-      [0.18, 0.96, 0.88], // electric mint
-      [0.82, 0.56, 1.0], // violet
-    ],
-    starColor: 0xffd6a5,
-    starGlow: [1.0, 0.76, 0.58],
-    groundInner: [1.0, 0.58, 0.78],
-    groundOuter: [0.46, 0.24, 0.78],
-    auroraA: [0.75, 0.22, 0.68],
-    auroraB: [0.22, 0.72, 0.88],
-    waveColor: [1.0, 0.72, 0.88],
-    fireworkPalette: [
-      [1.0, 0.42, 0.72],
-      [1.0, 0.84, 0.45],
-      [0.25, 0.96, 0.90],
-      [0.82, 0.52, 1.0],
-    ],
+    pine: ['#3c1669', '#8a35c4', '#d57bff'],
+    ribbon: ['#ffd875', '#ff63a5'], // 霓虹金粉丝带
+    ornaments: ['#ff4d94', '#ffd166', '#2ef2e0', '#c77dff'],
+    starCore: '#fff1d6',
+    starOuter: '#ff8ec7',
+    halo: ['#ff7eb6', '#7b2cbf'],
+    aurora: ['rgba(195,55,170,0.24)', 'rgba(46,195,225,0.18)'],
+    wave: '#ffb8df',
+    fireworks: ['#ff5ca8', '#ffd166', '#2ef2e0', '#c77dff', '#fff0c2'],
   },
 ];

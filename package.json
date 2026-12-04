@@ -1,6 +1,6 @@
 {
   "name": "christmas-2026",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,9 +8,7 @@
     "build": "vite build",
     "preview": "vite preview"
   },
-  "dependencies": {
-    "three": "^0.174.0"
-  },
+  "dependencies": {},
   "devDependencies": {
     "vite": "^6.2.0"
   }
