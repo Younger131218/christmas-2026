@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#040814" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="description" content="2026 圣诞快乐 · 送给朋友的 3D 粒子流光圣诞树与限定好运盲盒" />
+    <title>Merry Christmas 2026 · 流光圣诞树</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050a18'/%3E%3Cpolygon points='32,8 14,34 23,34 11,52 53,52 41,34 50,34' fill='%231cc77c'/%3E%3Ccircle cx='32' cy='10' r='5' fill='%23ffd166'/%3E%3Crect x='28' y='52' width='8' height='6' rx='2' fill='%23b5651d'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Midnight radial backdrop + subtle CSS ambient glow -->
+      <div class="sky-backdrop" aria-hidden="true"></div>
+
+      <!-- 3D WebGL Canvas -->
+      <canvas id="scene-canvas" aria-label="3D 粒子流光圣诞树"></canvas>
+
+      <!-- Top HUD: Countdown + Music Toggle -->
+      <header class="top-hud">
+        <div class="countdown-pill" id="countdown-pill" role="status" aria-live="polite">
+          <span class="pill-icon" aria-hidden="true">🎄</span>
+          <div class="countdown-content" id="countdown-content">
+            <span class="countdown-label">距 2026 圣诞</span>
+            <span class="countdown-digits" id="countdown-digits">--天 --:--:--</span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="music-btn"
+          id="music-btn"
+          aria-label="开启或关闭圣诞音乐"
+          aria-pressed="false"
+        >
+          <span class="soundwave" aria-hidden="true">
+            <i></i><i></i><i></i><i></i>
+          </span>
+          <span class="music-label" id="music-label">音乐</span>
+        </button>
+      </header>
+
+      <!-- Hero Title & Gentle Interaction Hint -->
+      <div class="hero-caption">
+        <h1 class="hero-title">Merry Christmas</h1>
+        <p class="hero-hint" id="hero-hint">轻点夜空放烟花 · 单指旋转圣诞树 · 点击树下礼盒</p>
+      </div>
+
+      <!-- Bottom Action Dock -->
+      <footer class="bottom-hud">
+        <button type="button" class="dock-btn dock-secondary" id="theme-btn">
+          <span class="theme-dot" id="theme-dot"></span>
+          <span class="dock-btn-text">
+            <span class="dock-title">切换灯效</span>
+            <span class="dock-sub" id="theme-name">暖金红</span>
+          </span>
+        </button>
+
+        <button type="button" class="dock-btn dock-primary" id="gift-btn">
+          <span class="gift-icon-wrap" aria-hidden="true">🎁</span>
+          <span class="dock-primary-text">拆圣诞盲盒</span>
+        </button>
+
+        <button type="button" class="dock-btn dock-secondary" id="firework-btn" aria-label="放圣诞烟花">
+          <span class="fw-icon" aria-hidden="true">🎆</span>
+          <span class="dock-btn-text">
+            <span class="dock-title">放烟花</span>
+            <span class="dock-sub">点亮夜空</span>
+          </span>
+        </button>
+      </footer>
+
+      <!-- Blind Box / Blessing Card Modal -->
+      <div class="modal-overlay" id="gift-modal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-shell">
+          <button type="button" class="modal-close" id="modal-close" aria-label="关闭弹窗">✕</button>
+
+          <!-- Burst particles layer -->
+          <div class="burst-layer" id="burst-layer" aria-hidden="true"></div>
+
+          <!-- Stage 1: Shaking Gift Box -->
+          <div class="gift-box-stage" id="gift-box-stage">
+            <div class="css-gift-box">
+              <div class="gift-lid">
+                <div class="gift-bow-left"></div>
+                <div class="gift-bow-right"></div>
+                <div class="gift-ribbon-top"></div>
+              </div>
+              <div class="gift-body">
+                <div class="gift-ribbon-v"></div>
+                <div class="gift-ribbon-h"></div>
+              </div>
+            </div>
+            <p class="opening-tip">正在为你拆开圣诞惊喜…</p>
+          </div>
+
+          <!-- Stage 2: Revealed Blessing Card -->
+          <div class="blessing-card" id="blessing-card">
+            <div class="card-top-meta">
+              <span class="card-no" id="card-no">No.01 / 14</span>
+              <span class="card-rarity">✦ 2026 圣诞限定 ✦</span>
+            </div>
+
+            <div class="card-emblem" id="card-emblem">🎄</div>
+            <div class="card-tag" id="card-tag">平安喜乐签</div>
+            <h2 class="card-title" id="card-title">岁岁常欢愉，年年皆胜意</h2>
+            <p class="card-text" id="card-text"></p>
+
+            <div class="card-divider">
+              <span>❄</span>
+            </div>
+            <p class="card-sign">Merry Christmas · 致最好的朋友</p>
+
+            <div class="card-actions">
+              <button type="button" class="card-btn card-btn-ghost" id="copy-btn">
+                📋 复制祝福
+              </button>
+              <button type="button" class="card-btn card-btn-gold" id="redraw-btn">
+                🎁 再拆一个
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
